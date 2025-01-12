@@ -1,11 +1,14 @@
 from pydantic import BaseModel, ConfigDict
 
+from src.schemas.facilities import Facility
+
 
 class RoomAddRequest(BaseModel):
     title: str
     description: str | None = None
     price: int
     quantity: int
+    facilities_ids: list[int] = []
 
 class RoomAdd(BaseModel):
     hotel_id: int
@@ -24,6 +27,11 @@ class RoomPatchRequest(BaseModel):
     description: str | None = None
     price: int | None = None
     quantity: int | None = None
+    facilities_ids: list[int] = []
+
+class RoomWithRels(Room):
+    facilities: list[Facility]
+
 
 class RoomPatch(BaseModel):
     hotel_id: int | None = None
